@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPSsHOOT | Rock Paper Scissors Duel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo-text">Rock Paper Scissors</div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#game-area">Play</a></li>
+                <li><a href="#rules-info">Rules</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="game-area" class="game-section">
+        <div class="game-container">
+            <h1>Ready to SHOOT!</h1>
+            
+            <div class="scoreboard">
+                <div class="player-score">
+                    <p>Player 1 (X)</p>
+                    <span id="score-p1">0</span>
+                </div>
+                <div class="player-score">
+                    <p>Player 2 (O)</p>
+                    <span id="score-p2">0</span>
+                </div>
+            </div>
+
+            <div id="status" class="game-status">Player 1: Make your move!</div>
+
+            <div class="player-controls p1-controls">
+                <h2>Player 1 (X)</h2>
+                <div class="choice-buttons">
+                    <button class="choice-btn" data-player="1" data-choice="rock"><i class="fas fa-hand-rock"></i> Rock</button>
+                    <button class="choice-btn" data-player="1" data-choice="paper"><i class="fas fa-hand-paper"></i> Paper</button>
+                    <button class="choice-btn" data-player="1" data-choice="scissors"><i class="fas fa-hand-scissors"></i> Scissors</button>
+                </div>
+            </div>
+
+            <div class="vs-divider">VS</div>
+
+            <div class="player-controls p2-controls">
+                <h2>Player 2 (O)</h2>
+                <div class="choice-buttons">
+                    <button class="choice-btn" data-player="2" data-choice="rock"><i class="fas fa-hand-rock"></i> Rock</button>
+                    <button class="choice-btn" data-player="2" data-choice="paper"><i class="fas fa-hand-paper"></i> Paper</button>
+                    <button class="choice-btn" data-player="2" data-choice="scissors"><i class="fas fa-hand-scissors"></i> Scissors</button>
+                </div>
+            </div>
+            
+            <button id="reset-btn" class="reset-button"><i class="fas fa-redo"></i> Reset Score</button>
+        </div>
+    </section>
+
+    <section id="rules-info" class="info-section">
+        <h2>Official Rules</h2>
+        <ul>
+            <li>**Rock** blunts **Scissors**. (Rock wins)</li>
+            <li>**Paper** covers **Rock**. (Paper wins)</li>
+            <li>**Scissors** cuts **Paper**. (Scissors wins)</li>
+            <li>Both players must select their choice before the round result is shown.</li>
+            <li>The first player to reach 5 points wins the match!</li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 RPSsHOOT. Play Fair. All Rights Reserved.</p>
+    </footer>
+
+    <a href="#game-area" class="mobile-cta-btn">
+        <i class="fas fa-bolt"></i> ROCK IT
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>

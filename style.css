@@ -1,0 +1,328 @@
+/* --- Global Styles & Colors --- */
+:root {
+    --color-bg-dark: #222831; /* Dark Slate Background */
+    --color-main: #393E46; /* Dark Grey for Containers */
+    --color-accent-red: #FF5722; /* Vibrant Red/Orange */
+    --color-accent-blue: #00ADB5; /* Teal Blue Accent */
+    --color-text-light: #EEEEEE;
+    --font-family-title: 'Oswald', sans-serif;
+    --font-family-body: 'Roboto', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-body);
+    color: var(--color-text-light);
+    background-color: var(--color-bg-dark);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-text-light);
+}
+
+/* --- Header & Navigation --- */
+.main-header {
+    background-color: var(--color-main);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-text {
+    font-family: var(--font-family-title);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-accent-red);
+    letter-spacing: 2px;
+}
+
+.main-nav ul {
+    display: flex;
+    gap: 20px;
+}
+
+.main-nav a {
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+    color: var(--color-accent-blue);
+}
+
+/* --- Game Section --- */
+.game-section {
+    padding: 50px 5%;
+    text-align: center;
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-container {
+    background-color: var(--color-main);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    max-width: 900px;
+    width: 100%;
+}
+
+.game-container h1 {
+    font-family: var(--font-family-title);
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--color-accent-blue);
+}
+
+/* --- Scoreboard --- */
+.scoreboard {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--color-bg-dark);
+}
+
+.player-score p {
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.player-score span {
+    font-family: var(--font-family-title);
+    font-size: 3rem;
+    color: var(--color-accent-red);
+}
+
+.game-status {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-accent-blue);
+    margin-bottom: 30px;
+    padding: 10px;
+    min-height: 40px;
+    animation: fadeIn 0.5s ease-out; /* Status text animation */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Player Controls --- */
+.player-controls {
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.player-controls h2 {
+    font-family: var(--font-family-title);
+    color: var(--color-accent-red);
+    margin-bottom: 15px;
+}
+
+.p1-controls { border-color: var(--color-accent-red); }
+.p2-controls { border-color: var(--color-accent-blue); }
+
+.choice-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.choice-btn {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-light);
+    border: 2px solid var(--color-accent-red);
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.choice-btn i {
+    margin-right: 5px;
+}
+
+.choice-btn:hover:not(.disabled) {
+    background-color: #3e444d;
+    transform: scale(1.05);
+}
+
+/* Style for selected and disabled buttons */
+.choice-btn.selected {
+    background-color: var(--color-accent-blue);
+    border-color: var(--color-accent-blue);
+    transform: scale(1.1);
+    box-shadow: 0 0 10px var(--color-accent-blue);
+    animation: pulse 1s infinite;
+}
+
+.choice-btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 5px var(--color-accent-blue); }
+    50% { box-shadow: 0 0 15px var(--color-accent-blue); }
+    100% { box-shadow: 0 0 5px var(--color-accent-blue); }
+}
+
+.vs-divider {
+    font-family: var(--font-family-title);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-accent-red);
+    margin: 10px 0;
+}
+
+.reset-button {
+    background-color: var(--color-accent-red);
+    color: var(--color-text-light);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-top: 20px;
+    transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.reset-button:hover {
+    background-color: #D6451B;
+    transform: translateY(-2px);
+}
+
+/* --- Info Section --- */
+.info-section {
+    padding: 50px 5%;
+    text-align: left;
+    background-color: #393E46;
+}
+
+.info-section h2 {
+    color: var(--color-accent-blue);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.info-section ul {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.info-section li {
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+}
+
+.info-section li strong {
+    color: var(--color-accent-red);
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 20px 5%;
+    background-color: var(--color-bg-dark);
+    color: #999;
+    font-size: 0.9rem;
+}
+
+/* --- Mobile Specific: Fixed Bottom Button --- */
+.mobile-cta-btn {
+    display: none; /* Hidden by default on desktop */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-accent-red);
+    color: var(--color-text-light);
+    text-align: center;
+    padding: 15px 0;
+    font-family: var(--font-family-title);
+    font-size: 1.3rem;
+    font-weight: 700;
+    z-index: 999;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.5);
+    transition: background-color 0.3s ease;
+}
+
+.mobile-cta-btn:hover {
+    background-color: #D6451B;
+}
+
+/* --- Responsive Design (Media Queries) --- */
+
+@media (max-width: 768px) {
+    .main-nav {
+        display: none; /* Hide main navigation on smaller screens */
+    }
+
+    .game-section {
+        padding: 30px 5%;
+    }
+
+    .game-container {
+        padding: 20px;
+    }
+
+    /* Stack player controls vertically */
+    .player-controls {
+        margin-bottom: 30px;
+    }
+
+    /* Show the fixed bottom button on mobile/tablet */
+    .mobile-cta-btn {
+        display: block;
+    }
+
+    /* Add padding to the bottom of the body so content isn't hidden by the fixed button */
+    body {
+        padding-bottom: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-text {
+        font-size: 1.5rem;
+    }
+
+    .game-container h1 {
+        font-size: 2rem;
+    }
+
+    .choice-buttons {
+        gap: 10px;
+        flex-direction: column; /* Stack buttons on very small screens */
+    }
+
+    .choice-btn {
+        padding: 10px;
+    }
+
+    .scoreboard span {
+        font-size: 2.5rem;
+    }
+}
